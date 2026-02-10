@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Teddy Day Naviya</title>
+<style>
+*{box-sizing:border-box;}
+body{
+    margin:0;
+    font-family:cursive;
+    overflow:hidden;
+}
+
+/* Pages */
+.page{
+    width:100vw;
+    height:100vh;
+    position:absolute;
+    top:0; left:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    transition:0.8s;
+}
+#p1{background:linear-gradient(#ffb6c1,#ff69b4);}
+#p2{background:#ffe4e1;}
+#p3{background:linear-gradient(#ff69b4,#ff1493); color:white;}
+
+/* Teddy */
+.teddy{
+    width:200px;
+    animation:float 3s infinite;
+}
+@keyframes float{
+    50%{transform:translateY(-20px);}
+}
+
+/* Buttons */
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff1493;
+    font-size:18px;
+    margin-top:30px;
+    box-shadow:0 5px 10px rgba(0,0,0,0.3);
+}
+
+/* Box */
+.box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    width:85%;
+    max-width:350px;
+    animation:pop 1s;
+}
+@keyframes pop{
+    from{transform:scale(0);}
+    to{transform:scale(1);}
+}
+
+/* Heart beat */
+.heart{
+    font-size:40px;
+    animation:beat 1s infinite;
+}
+@keyframes beat{
+    50%{transform:scale(1.3);}
+}
+
+/* Slideshow */
+.slideshow img{
+    width:80%;
+    max-width:300px;
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Message */
+.msg{
+    background:rgba(255,255,255,0.25);
+    padding:20px;
+    border-radius:20px;
+    margin:20px;
+    line-height:1.6;
+}
+
+/* Floating hearts */
+.heartFloat{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:rise 6s linear infinite;
+}
+@keyframes rise{
+    to{transform:translateY(-120vh); opacity:0;}
+}
+
+/* Sparkles */
+.sparkle{
+    position:fixed;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+    to{opacity:0.2;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7e7bbafeb6.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Pages -->
+<div class="page" id="p1">
+    <h1>Happy Teddy Day<br>Naviya 🧸💖</h1>
+    <img class="teddy" src="https://i.imgur.com/NZ6aKzF.png">
+    <button onclick="go(1)">Open Surprise 🎁</button>
+</div>
+
+<div class="page" id="p2" style="left:100vw">
+    <div class="box">
+        <h2>For Naviya 💕</h2>
+        <p>
+        On this Teddy Day, a teddy brings hugs, warmth and smiles –  
+        just like the happiness Naviya spreads everywhere ✨  
+        May this day be sweet, cute and full of joy 🧸
+        </p>
+        <div class="heart">❤️</div>
+        <button onclick="go(2)">Next 🧸</button>
+    </div>
+</div>
+
+<div class="page" id="p3" style="left:200vw">
+    <img class="teddy" src="https://i.imgur.com/NZ6aKzF.png">
+    <h2>Happy Teddy Day Naviya 🧸💖</h2>
+
+    <div class="slideshow">
+        <img id="slide" src="photo1.jpg">
+    </div>
+
+    <div class="msg">
+        ✨ She already looks like a doll ✨<br><br>
+        Soft smile, bright eyes and a heart full of kindness 🧸  
+        Naviya is sweeter than any teddy in the world 💕  
+        May every day be filled with happiness and beautiful moments 💖
+    </div>
+</div>
+
+<script>
+function go(n){
+    document.getElementById("p1").style.left = (-100*n)+"vw";
+    document.getElementById("p2").style.left = (100-100*n)+"vw";
+    document.getElementById("p3").style.left = (200-100*n)+"vw";
+}
+
+/* slideshow */
+let images = ["photo1.jpg","photo2.jpg","photo3.jpg"];
+let i=0;
+setInterval(()=>{
+    i=(i+1)%images.length;
+    document.getElementById("slide").src = images[i];
+},2500);
+
+/* floating hearts */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.innerHTML="💖";
+    h.className="heartFloat";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},400);
+
+/* sparkles */
+for(let i=0;i<40;i++){
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
